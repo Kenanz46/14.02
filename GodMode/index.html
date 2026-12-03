@@ -73,12 +73,54 @@
       const matrixBg = document.getElementById("matrixBg");
       const msgs = document.getElementById("msgs");
 
+      const STORAGE_KEY = "bunny_godmode_4s_timer";
       const AUTO_START_SECONDS = 4;     // مؤقت 4 ثواني ليكبس زر البدء تلقائياً
       const SHUTTER_DURATION_MS = 650;  // مدة الإغلاق السينمائي
       const COOLDOWN_DELAY_MS = 1000;   // ثانية هدوء كاملة بعد السواد قبل تشغيل الهاك
 
       let exploitStarted = false;
       let autoTimerInterval = null;
+
+      function saveTimerPref(isEnabled) {
+        const val = isEnabled ? "1" : "0";
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, val);
+          }
+        } catch (e) {}
+
+        try {
+          document.cookie =
+            STORAGE_KEY + "=" + val + "; max-age=31536000; path=/; SameSite=Lax";
+        } catch (e) {}
+      }
+
+      function loadTimerPref() {
+        try {
+          if (window.localStorage) {
+            const lsVal = window.localStorage.getItem(STORAGE_KEY);
+            if (lsVal === "1" || lsVal === "0") {
+              return lsVal;
+            }
+          }
+        } catch (e) {}
+
+        try {
+          const cookies = document.cookie ? document.cookie.split(";") : [];
+          for (let i = 0; i < cookies.length; i++) {
+            const part = cookies[i].trim();
+            if (part.indexOf(STORAGE_KEY + "=") === 0) {
+              const cVal = part.substring((STORAGE_KEY + "=").length);
+              if (cVal === "1" || cVal === "0") {
+                return cVal;
+              }
+            }
+          }
+        } catch (e) {}
+
+        // افتراضياً معطل عند أول زيارة بدون اختيار سابق
+        return "0";
+      }
 
       function onScriptError() {
         msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
@@ -161,15 +203,38 @@
         }
       }
 
-      // وظيفة زر البدء: تشغّل الشتر السينمائي، تطفي المصفوفة، تنتظر ثانية، ثم تشغّل الهاك
-      runBtn.addEventListener("click", function () {
-        if (exploitStarted) return;
-        exploitStarted = true;
-
+      function stopAutoTimer() {
         if (autoTimerInterval) {
           clearInterval(autoTimerInterval);
           autoTimerInterval = null;
         }
+      }
+
+      function startAutoTimerCountdown() {
+        stopAutoTimer();
+        if (exploitStarted) return;
+
+        let remaining = AUTO_START_SECONDS;
+        msgs.innerHTML = "Auto-Start Timer Active";
+        countdownEl.textContent = "Pressing Start in " + remaining + "s...";
+
+        autoTimerInterval = setInterval(function () {
+          remaining -= 1;
+          if (remaining > 0) {
+            countdownEl.textContent = "Pressing Start in " + remaining + "s...";
+          } else {
+            stopAutoTimer();
+            countdownEl.textContent = "Triggering Start...";
+            runBtn.click(); // كبسة تلقائية لزر البدء بعد 4 ثواني
+          }
+        }, 1000);
+      }
+
+      // زر البدء: يشغّل الشتر السينمائي، يطفي المصفوفة، ينتظر ثانية، ثم يشغّل الهاك
+      runBtn.addEventListener("click", function () {
+        if (exploitStarted) return;
+        exploitStarted = true;
+        stopAutoTimer();
 
         runBtn.disabled = true;
         timerCheckbox.disabled = true;
@@ -194,37 +259,29 @@
         }, SHUTTER_DURATION_MS);
       });
 
-      // عند تفعيل مربع الـ 4 ثواني: يعدّ 4 ثواني ثم يكبس زر البدء تلقائياً
+      // عند تغيير مربع الـ 4 ثواني: حفظ الاختيار وإدارة العدّاد
       timerCheckbox.addEventListener("change", function () {
         if (exploitStarted) return;
-
-        if (autoTimerInterval) {
-          clearInterval(autoTimerInterval);
-          autoTimerInterval = null;
-        }
+        saveTimerPref(timerCheckbox.checked);
 
         if (!timerCheckbox.checked) {
+          stopAutoTimer();
           countdownEl.textContent = "";
           msgs.innerHTML = "Ready — Press Start to Trigger Exploit";
           return;
         }
 
-        let remaining = AUTO_START_SECONDS;
-        msgs.innerHTML = "Auto-Start Timer Active";
-        countdownEl.textContent = "Pressing Start in " + remaining + "s...";
-
-        autoTimerInterval = setInterval(function () {
-          remaining -= 1;
-          if (remaining > 0) {
-            countdownEl.textContent = "Pressing Start in " + remaining + "s...";
-          } else {
-            clearInterval(autoTimerInterval);
-            autoTimerInterval = null;
-            countdownEl.textContent = "Triggering Start...";
-            runBtn.click(); // كبسة تلقائية لزر البدء بعد 4 ثواني
-          }
-        }, 1000);
+        startAutoTimerCountdown();
       });
+
+      // استرجاع الحالة المحفوظة عند تحميل الصفحة
+      const savedPref = loadTimerPref();
+      if (savedPref === "1") {
+        timerCheckbox.checked = true;
+        startAutoTimerCountdown();
+      } else {
+        timerCheckbox.checked = false;
+      }
     })();
   </script>
 </body>
