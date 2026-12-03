@@ -253,7 +253,7 @@ a {
 }
 
 /* ================================
-5. لوحة التشغيل والمشهد السينمائي للصفحات الفرعية
+5. لوحة التشغيل وتأثير الامتصاص والمحو التكتيكي
    ================================ */
 .exploit-controls {
   position: relative;
@@ -328,16 +328,98 @@ a {
   position: fixed;
   inset: 0;
   z-index: 2;
-  transform-origin: center center;
-  will-change: transform, filter, opacity;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity, filter;
 }
 
-.cinema-stage::before {
-  content: "";
+.vortex-ring {
   position: fixed;
-  left: 0;
-  right: 0;
+  left: 50%;
   top: 50%;
-  height: 2px;
-  background: #7dff9e;
-  box-shadow
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 2px solid #00ff41;
+  box-shadow:
+    0 0 24px rgba(0, 255, 65, 0.85),
+    inset 0 0 18px rgba(0, 255, 65, 0.65);
+  background: radial-gradient(circle, #000000 35%, rgba(0, 255, 65, 0.16) 70%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transform: scale(0.2);
+  will-change: transform, opacity;
+}
+
+.vortex-ring.is-active {
+  animation: vortexImplosion 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes vortexImplosion {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(22) rotate(120deg);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(5) rotate(300deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.05) rotate(420deg);
+  }
+}
+
+.cinema-stage.is-imploding {
+  animation: stageVacuumCollapse 0.85s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+@keyframes stageVacuumCollapse {
+  0% {
+    transform: scale3d(1, 1, 1) rotate(0deg);
+    filter: brightness(1) hue-rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: scale3d(0.62, 0.62, 1) rotate(-3deg);
+    filter: brightness(1.35) hue-rotate(18deg);
+    opacity: 0.9;
+  }
+  80% {
+    transform: scale3d(0.08, 0.08, 1) rotate(5deg);
+    filter: brightness(0.65);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale3d(0.001, 0.001, 1) rotate(0deg);
+    filter: brightness(0);
+    opacity: 0;
+  }
+}
+
+.effects-purged .matrix-stream,
+.effects-purged .corner-badge,
+.effects-purged .rabbit-whisper,
+.effects-purged .launch-btn,
+.effects-purged .vortex-ring,
+.effects-purged .cinema-stage {
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  will-change: auto !important;
+}
+
+.effects-purged .matrix-bg,
+.effects-purged .cinema-stage,
+.effects-purged .vortex-ring {
+  display: none !important;
+  visibility: hidden !important;
+}
