@@ -81,23 +81,52 @@
   <script>
     (function () {
       const audio = document.getElementById("bgAudio");
-      if (audio) {
-        audio.loop = true;
-        audio.addEventListener("ended", function () {
-          audio.currentTime = 0;
-          audio.play().catch(function () {});
-        });
+      if (!audio) return;
 
-        function tryPlayAudio() {
-          audio.play().catch(function () {});
+      audio.loop = true;
+      let started = false;
+      const unlockEvents = [
+        "mousemove",
+        "pointermove",
+        "pointerdown",
+        "touchstart",
+        "click",
+        "keydown"
+      ];
+
+      function detachListeners() {
+        for (let i = 0; i < unlockEvents.length; i++) {
+          window.removeEventListener(unlockEvents[i], tryStartAudio);
         }
+      }
 
-        window.addEventListener("DOMContentLoaded", tryPlayAudio);
-        window.addEventListener("load", tryPlayAudio);
-        tryPlayAudio();
+      function tryStartAudio() {
+        if (started) return;
+        const result = audio.play();
+        if (result && typeof result.then === "function") {
+          result
+            .then(function () {
+              started = true;
+              detachListeners();
+            })
+            .catch(function () {});
+        } else {
+          started = true;
+          detachListeners();
+        }
+      }
 
-        window.addEventListener("pointerdown", tryPlayAudio, { once: true });
-        window.addEventListener("keydown", tryPlayAudio, { once: true });
+      audio.addEventListener("ended", function () {
+        audio.currentTime = 0;
+        audio.play().catch(function () {});
+      });
+
+      window.addEventListener("DOMContentLoaded", tryStartAudio);
+      window.addEventListener("load", tryStartAudio);
+      tryStartAudio();
+
+      for (let i = 0; i < unlockEvents.length; i++) {
+        window.addEventListener(unlockEvents[i], tryStartAudio, { passive: true });
       }
     })();
 
