@@ -51,7 +51,7 @@
       <div class="countdown-readout" id="countdownReadout"></div>
     </div>
 
-    <h1 style="margin-top: 60px;">
+    <h1 style="margin-top: 40px;">
       Special Thanks to:
       <a href="javascript:void(0)" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
         @_The Bunny "KENANz"
@@ -118,7 +118,6 @@
           }
         } catch (e) {}
 
-        // افتراضياً معطل عند أول زيارة بدون اختيار سابق
         return "0";
       }
 
@@ -126,6 +125,7 @@
         msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
       }
 
+      // التنفيذ الفعلي للهاك — يُستدعى فقط بعد انتهاء المشهد السينمائي + إطفاء المصفوفة + ثانية الهدوء
       function executePayloadLogic() {
         msgs.innerHTML = "Loading GoldHEN v2.4b18.14... Please Wait";
 
@@ -225,12 +225,12 @@
           } else {
             stopAutoTimer();
             countdownEl.textContent = "Triggering Start...";
-            runBtn.click(); // كبسة تلقائية لزر البدء بعد 4 ثواني
+            runBtn.click();
           }
         }, 1000);
       }
 
-      // زر البدء: يشغّل الشتر السينمائي، يطفي المصفوفة، ينتظر ثانية، ثم يشغّل الهاك
+      // زر البدء: ينفّذ الشتر السينمائي، يطفي المصفوفة، ينتظر ثانية كاملة، ثم يشغّل الهاك
       runBtn.addEventListener("click", function () {
         if (exploitStarted) return;
         exploitStarted = true;
@@ -241,25 +241,28 @@
         countdownEl.textContent = "";
         msgs.innerHTML = "Shutter Lock...";
 
-        // 1. تشغيل الأفكت السينمائي لإغلاق المشهد وإطفاء المصفوفة
+        // إعادة تشغيل الأنيميشن نظيفة من الصفر
+        cinemaStage.classList.remove("is-closing");
+        void cinemaStage.offsetWidth;
         cinemaStage.classList.add("is-closing");
 
-        // 2. إيقاف حركة المصفوفة والأنيميشن بالكامل بعد انتهاء الشتر
+        // بعد انتهاء 650ms من الإغلاق السينمائي: إيقاف المصفوفة بالكامل والبقاء على سواد تام
         setTimeout(function () {
           if (matrixBg) {
+            matrixBg.style.animation = "none";
+            matrixBg.style.display = "none";
             matrixBg.classList.add("is-halted");
           }
           cinemaStage.classList.add("is-hidden");
           msgs.innerHTML = "Standby // Stabilizing...";
 
-          // 3. ثانية هدوء كاملة ثم تشغيل الهاك فعلياً
+          // انتظار 1000ms (ثانية كاملة) من السكون قبل استدعاء الهاك الفعلي
           setTimeout(function () {
             executePayloadLogic();
           }, COOLDOWN_DELAY_MS);
         }, SHUTTER_DURATION_MS);
       });
 
-      // عند تغيير مربع الـ 4 ثواني: حفظ الاختيار وإدارة العدّاد
       timerCheckbox.addEventListener("change", function () {
         if (exploitStarted) return;
         saveTimerPref(timerCheckbox.checked);
@@ -274,7 +277,6 @@
         startAutoTimerCountdown();
       });
 
-      // استرجاع الحالة المحفوظة عند تحميل الصفحة
       const savedPref = loadTimerPref();
       if (savedPref === "1") {
         timerCheckbox.checked = true;
