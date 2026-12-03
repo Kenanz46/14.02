@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <!-- خلفية المصفوفة المركزية من CSS + دوامتها الخاصة -->
-  <div class="matrix-vortex" id="matrixVortex" aria-hidden="true"></div>
+  <!-- خلفية المصفوفة المركزية من CSS + شق أفق الحدث الخاص بها -->
+  <div class="rift-crosshair" id="riftCrosshair" aria-hidden="true"></div>
   <div class="matrix-bg" id="matrixBg" aria-hidden="true">
     <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
     <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
@@ -69,12 +69,12 @@
       const timerCheckbox = document.getElementById("delay4sToggle");
       const countdownEl = document.getElementById("countdownReadout");
       const matrixBg = document.getElementById("matrixBg");
-      const matrixVortex = document.getElementById("matrixVortex");
+      const riftCrosshair = document.getElementById("riftCrosshair");
       const msgs = document.getElementById("msgs");
 
       const STORAGE_KEY = "bunny_godmode_4s_timer";
       const AUTO_START_SECONDS = 4;     // مؤقت 4 ثواني ليكبس زر البدء تلقائياً
-      const PURGE_DURATION_MS = 900;    // مدة الامتصاص والتفريغ على خلفية الماتريكس فقط
+      const RIFT_DURATION_MS = 850;     // مدة الانشقاق والانبلاد على خلفية الماتريكس فقط
       const COOLDOWN_DELAY_MS = 1000;   // ثانية هدوء كاملة بعد إطفاء الماتريكس قبل بدء الهاك
 
       let exploitStarted = false;
@@ -236,22 +236,22 @@
         runBtn.disabled = true;
         timerCheckbox.disabled = true;
         countdownEl.textContent = "";
-        msgs.innerHTML = "Purging Matrix...";
+        msgs.innerHTML = "Rift Breach...";
 
-        // 1. تشغيل الامتصاص والدوامة على خلفية الماتريكس فقط
-        if (matrixVortex) {
-          matrixVortex.classList.remove("is-active");
-          void matrixVortex.offsetWidth;
-          matrixVortex.classList.add("is-active");
+        // 1. إطلاق شق أفق الحدث والانكسار على خلفية الماتريكس فقط
+        if (riftCrosshair) {
+          riftCrosshair.classList.remove("is-active");
+          void riftCrosshair.offsetWidth;
+          riftCrosshair.classList.add("is-active");
         }
 
         if (matrixBg) {
-          matrixBg.classList.remove("is-imploding");
+          matrixBg.classList.remove("is-warping");
           void matrixBg.offsetWidth;
-          matrixBg.classList.add("is-imploding");
+          matrixBg.classList.add("is-warping");
         }
 
-        // 2. بعد انتهاء الامتصاص (900ms): إيقاف وإخفاء الماتريكس بالكامل
+        // 2. بعد انتهاء الانشقاق (850ms): إيقاف وتفريغ المصفوفة بالكامل
         setTimeout(function () {
           document.body.classList.add("matrix-purged");
           msgs.innerHTML = "Matrix Purged // Stabilizing...";
@@ -260,7 +260,7 @@
           setTimeout(function () {
             executePayloadLogic();
           }, COOLDOWN_DELAY_MS);
-        }, PURGE_DURATION_MS);
+        }, RIFT_DURATION_MS);
       });
 
       timerCheckbox.addEventListener("change", function () {
