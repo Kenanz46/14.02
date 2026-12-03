@@ -253,7 +253,7 @@ a {
 }
 
 /* ================================
-5. لوحة التشغيل وتأثير الامتصاص والمحو التكتيكي
+5. لوحة التشغيل وتأثير الامتصاص على خلفية الماتريكس فقط
    ================================ */
 .exploit-controls {
   position: relative;
@@ -324,15 +324,8 @@ a {
   color: #7dff9e;
 }
 
-.cinema-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity, filter;
-}
-
-.vortex-ring {
+/* حلقة دوامة خاصة بخلفية الماتريكس فقط */
+.matrix-vortex {
   position: fixed;
   left: 50%;
   top: 50%;
@@ -348,27 +341,27 @@ a {
   background: radial-gradient(circle, #000000 35%, rgba(0, 255, 65, 0.16) 70%, transparent 100%);
   opacity: 0;
   pointer-events: none;
-  z-index: 30;
+  z-index: 1;
   transform: scale(0.2);
   will-change: transform, opacity;
 }
 
-.vortex-ring.is-active {
-  animation: vortexImplosion 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+.matrix-vortex.is-active {
+  animation: matrixVortexPulse 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
-@keyframes vortexImplosion {
+@keyframes matrixVortexPulse {
   0% {
     opacity: 0;
     transform: scale(0.2) rotate(0deg);
   }
   25% {
-    opacity: 1;
-    transform: scale(22) rotate(120deg);
+    opacity: 0.95;
+    transform: scale(20) rotate(120deg);
   }
   70% {
-    opacity: 0.95;
-    transform: scale(5) rotate(300deg);
+    opacity: 0.85;
+    transform: scale(4.5) rotate(300deg);
   }
   100% {
     opacity: 0;
@@ -376,25 +369,27 @@ a {
   }
 }
 
-.cinema-stage.is-imploding {
-  animation: stageVacuumCollapse 0.85s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+/* سحب وانهيار خلفية الماتريكس نحو المركز فقط */
+.matrix-bg.is-imploding {
+  transform-origin: 50% 50%;
+  animation: matrixVacuumCollapse 0.85s cubic-bezier(0.7, 0, 0.84, 0) forwards;
 }
 
-@keyframes stageVacuumCollapse {
+@keyframes matrixVacuumCollapse {
   0% {
     transform: scale3d(1, 1, 1) rotate(0deg);
     filter: brightness(1) hue-rotate(0deg);
     opacity: 1;
   }
   45% {
-    transform: scale3d(0.62, 0.62, 1) rotate(-3deg);
+    transform: scale3d(0.58, 0.58, 1) rotate(-4deg);
     filter: brightness(1.35) hue-rotate(18deg);
-    opacity: 0.9;
+    opacity: 0.88;
   }
   80% {
-    transform: scale3d(0.08, 0.08, 1) rotate(5deg);
+    transform: scale3d(0.08, 0.08, 1) rotate(6deg);
     filter: brightness(0.65);
-    opacity: 0.45;
+    opacity: 0.4;
   }
   100% {
     transform: scale3d(0.001, 0.001, 1) rotate(0deg);
@@ -403,23 +398,15 @@ a {
   }
 }
 
-.effects-purged .matrix-stream,
-.effects-purged .corner-badge,
-.effects-purged .rabbit-whisper,
-.effects-purged .launch-btn,
-.effects-purged .vortex-ring,
-.effects-purged .cinema-stage {
+/* تفريغ حركة وتأثيرات الماتريكس بالكامل بعد انتهاء السحب */
+.matrix-purged .matrix-bg,
+.matrix-purged .matrix-bg .matrix-stream,
+.matrix-purged .matrix-vortex {
   animation: none !important;
   transition: none !important;
   filter: none !important;
   box-shadow: none !important;
-  backdrop-filter: none !important;
   will-change: auto !important;
-}
-
-.effects-purged .matrix-bg,
-.effects-purged .cinema-stage,
-.effects-purged .vortex-ring {
   display: none !important;
   visibility: hidden !important;
 }
