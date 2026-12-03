@@ -47,8 +47,24 @@
 
   <div id="menu">
     <h1 style="font-size: 18px; color: yellow;">Wake up, Neo...</h1>
+
     <button
-      class="btn btn-multi"
+      id="redPillBtn"
+      type="button"
+      class="btn red-pill-btn"
+      onmouseover="showRedPillPrompt()"
+      onmouseout="resetTopMessage()"
+      onfocus="showRedPillPrompt()"
+      onblur="resetTopMessage()"
+      onclick="enterRedPillReality()"
+    >
+      Red Pill
+    </button>
+
+    <button
+      id="firmwareBtn"
+      type="button"
+      class="btn btn-multi firmware-reveal-btn"
       onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'"
       onmouseout="msgs.innerHTML='PS4 Exploit Host by The Bunny (^w^)'"
       onclick="location.replace('GodMode/index.html')"
@@ -81,10 +97,14 @@
   <script>
     (function () {
       const audio = document.getElementById("bgAudio");
-      if (!audio) return;
+      const redPillBtn = document.getElementById("redPillBtn");
+      const firmwareBtn = document.getElementById("firmwareBtn");
+      const msgs = document.getElementById("msgs");
 
-      audio.loop = true;
+      const defaultHeading = "PS4 Exploit Host by The Bunny (^w^)";
       let started = false;
+      let pillConsumed = false;
+
       const unlockEvents = [
         "mousemove",
         "pointermove",
@@ -95,13 +115,15 @@
       ];
 
       function detachListeners() {
+        if (!audio) return;
         for (let i = 0; i < unlockEvents.length; i++) {
           window.removeEventListener(unlockEvents[i], tryStartAudio);
         }
       }
 
       function tryStartAudio() {
-        if (started) return;
+        if (!audio || started) return;
+        audio.loop = true;
         const result = audio.play();
         if (result && typeof result.then === "function") {
           result
@@ -116,18 +138,60 @@
         }
       }
 
-      audio.addEventListener("ended", function () {
-        audio.currentTime = 0;
-        audio.play().catch(function () {});
-      });
+      if (audio) {
+        audio.loop = true;
+        audio.addEventListener("ended", function () {
+          audio.currentTime = 0;
+          audio.play().catch(function () {});
+        });
 
-      window.addEventListener("DOMContentLoaded", tryStartAudio);
-      window.addEventListener("load", tryStartAudio);
-      tryStartAudio();
+        window.addEventListener("DOMContentLoaded", tryStartAudio);
+        window.addEventListener("load", tryStartAudio);
+        tryStartAudio();
 
-      for (let i = 0; i < unlockEvents.length; i++) {
-        window.addEventListener(unlockEvents[i], tryStartAudio, { passive: true });
+        for (let i = 0; i < unlockEvents.length; i++) {
+          window.addEventListener(unlockEvents[i], tryStartAudio, { passive: true });
+        }
       }
+
+      window.showRedPillPrompt = function () {
+        if (pillConsumed || !msgs) return;
+        msgs.innerHTML = 'Take the red pill... <span style="color: #ff2a44;">entering reality</span>';
+      };
+
+      window.resetTopMessage = function () {
+        if (pillConsumed || !msgs) return;
+        msgs.innerHTML = defaultHeading;
+      };
+
+      window.enterRedPillReality = function () {
+        if (pillConsumed) return;
+        pillConsumed = true;
+
+        tryStartAudio();
+        detachListeners();
+
+        if (msgs) {
+          msgs.innerHTML = "Breaching the illusion...";
+        }
+
+        if (redPillBtn) {
+          redPillBtn.disabled = true;
+          redPillBtn.classList.add("is-matrix-dissolving");
+        }
+
+        setTimeout(function () {
+          if (redPillBtn) {
+            redPillBtn.style.display = "none";
+          }
+          if (firmwareBtn) {
+            firmwareBtn.classList.add("is-pop-zoom-out");
+          }
+          if (msgs) {
+            msgs.innerHTML = defaultHeading;
+          }
+        }, 650);
+      };
     })();
 
     // Junk غير فعّال مؤقتاً
