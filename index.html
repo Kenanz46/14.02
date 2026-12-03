@@ -48,29 +48,42 @@
   <div id="menu">
     <h1 style="font-size: 18px; color: yellow;">Wake up, Neo...</h1>
 
-    <button
-      id="redPillBtn"
-      type="button"
-      class="btn red-pill-btn"
-      onmouseover="showRedPillPrompt()"
-      onmouseout="resetTopMessage()"
-      onfocus="showRedPillPrompt()"
-      onblur="resetTopMessage()"
-      onclick="enterRedPillReality()"
-    >
-      Red Pill
-    </button>
+    <div class="red-pill-stage">
+      <div id="matrixScatterLayer" class="matrix-scatter-layer" aria-hidden="true">
+        <span class="scatter-glyph g1">アイウ01</span>
+        <span class="scatter-glyph g2">カキク10</span>
+        <span class="scatter-glyph g3">サシス01</span>
+        <span class="scatter-glyph g4">タチツ11</span>
+        <span class="scatter-glyph g5">ナニハ00</span>
+        <span class="scatter-glyph g6">マミム10</span>
+        <span class="scatter-glyph g7">ヤユヨ01</span>
+        <span class="scatter-glyph g8">ラリル11</span>
+      </div>
 
-    <button
-      id="firmwareBtn"
-      type="button"
-      class="btn btn-multi firmware-reveal-btn"
-      onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'"
-      onmouseout="msgs.innerHTML='PS4 Exploit Host by The Bunny (^w^)'"
-      onclick="location.replace('GodMode/index.html')"
-    >
-      GoldHEN Multi FW
-    </button>
+      <button
+        id="redPillBtn"
+        type="button"
+        class="btn red-pill-btn"
+        onmouseover="showRedPillPrompt()"
+        onmouseout="resetTopMessage()"
+        onfocus="showRedPillPrompt()"
+        onblur="resetTopMessage()"
+        onclick="enterRedPillReality()"
+      >
+        Red Pill
+      </button>
+
+      <button
+        id="firmwareBtn"
+        type="button"
+        class="btn btn-multi firmware-reveal-btn"
+        onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'"
+        onmouseout="msgs.innerHTML='PS4 Exploit Host by The Bunny (^w^)'"
+        onclick="location.replace('GodMode/index.html')"
+      >
+        GoldHEN Multi FW
+      </button>
+    </div>
 
     <h1 style="margin-top: 78px;">
       Designed by:
@@ -99,6 +112,7 @@
       const audio = document.getElementById("bgAudio");
       const redPillBtn = document.getElementById("redPillBtn");
       const firmwareBtn = document.getElementById("firmwareBtn");
+      const scatterLayer = document.getElementById("matrixScatterLayer");
       const msgs = document.getElementById("msgs");
 
       const defaultHeading = "PS4 Exploit Host by The Bunny (^w^)";
@@ -172,7 +186,13 @@
         detachListeners();
 
         if (msgs) {
-          msgs.innerHTML = "Breaching the illusion...";
+          msgs.innerHTML = "Dissolving the pill into the matrix...";
+        }
+
+        if (scatterLayer) {
+          scatterLayer.classList.remove("is-bursting");
+          void scatterLayer.offsetWidth;
+          scatterLayer.classList.add("is-bursting");
         }
 
         if (redPillBtn) {
@@ -180,9 +200,13 @@
           redPillBtn.classList.add("is-matrix-dissolving");
         }
 
+        // بعد انتهاء تفكك الحبة وتناثر الرموز الخضرا (1150ms): إخفاء الحبة والرموز وإظهار زر الفيرموير ببطء
         setTimeout(function () {
           if (redPillBtn) {
             redPillBtn.style.display = "none";
+          }
+          if (scatterLayer) {
+            scatterLayer.style.display = "none";
           }
           if (firmwareBtn) {
             firmwareBtn.classList.add("is-pop-zoom-out");
@@ -190,7 +214,7 @@
           if (msgs) {
             msgs.innerHTML = defaultHeading;
           }
-        }, 650);
+        }, 1150);
       };
     })();
 
