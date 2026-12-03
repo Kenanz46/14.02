@@ -251,3 +251,93 @@ a {
     transform: translate3d(0, 0, var(--z, 0px));
   }
 }
+
+/* ================================
+5. لوحة التشغيل والمشهد السينمائي للصفحات الفرعية
+   ================================ */
+.exploit-controls {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  margin: 24px auto 0;
+  padding: 20px;
+  font-family: monospace;
+}
+
+.launch-btn {
+  appearance: none;
+  background: rgba(0, 230, 57, 0.12);
+  color: #7dff9e;
+  border: 1px solid rgba(0, 255, 65, 0.65);
+  padding: 14px 38px;
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(0, 255, 65, 0.22);
+  transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.launch-btn:hover {
+  background: rgba(0, 230, 57, 0.24);
+  box-shadow: 0 0 26px rgba(0, 255, 65, 0.42);
+  transform: scale(1.03);
+}
+
+.launch-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.timer-toggle-wrap {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(0, 18, 6, 0.75);
+  border: 1px solid rgba(0, 255, 65, 0.28);
+  color: #9dffb8;
+  font-size: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.timer-toggle-wrap input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #00e639;
+  cursor: pointer;
+}
+
+.countdown-readout {
+  margin-top: 12px;
+  min-height: 22px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #7dff9e;
+}
+
+.cinema-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+}
+
+.cinema-stage::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: #7dff9e;
+  box-shadow
