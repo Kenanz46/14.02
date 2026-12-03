@@ -14,6 +14,9 @@
     }
   </script>
 
+  <!-- صوت الخلفية (40 ثانية، تكرار مستمر) -->
+  <audio id="bgAudio" src="ambience.mp3" autoplay loop preload="auto"></audio>
+
   <!-- خلفية المصفوفة المركزية من CSS -->
   <div class="matrix-bg" aria-hidden="true">
     <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
@@ -76,6 +79,28 @@
   </div>
 
   <script>
+    (function () {
+      const audio = document.getElementById("bgAudio");
+      if (audio) {
+        audio.loop = true;
+        audio.addEventListener("ended", function () {
+          audio.currentTime = 0;
+          audio.play().catch(function () {});
+        });
+
+        function tryPlayAudio() {
+          audio.play().catch(function () {});
+        }
+
+        window.addEventListener("DOMContentLoaded", tryPlayAudio);
+        window.addEventListener("load", tryPlayAudio);
+        tryPlayAudio();
+
+        window.addEventListener("pointerdown", tryPlayAudio, { once: true });
+        window.addEventListener("keydown", tryPlayAudio, { once: true });
+      }
+    })();
+
     // Junk غير فعّال مؤقتاً
     function donations() {
       var cryptoEl = document.getElementById("crypto");
