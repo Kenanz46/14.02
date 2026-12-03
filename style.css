@@ -253,7 +253,7 @@ a {
 }
 
 /* ================================
-5. لوحة التشغيل وتأثير الامتصاص على خلفية الماتريكس فقط
+5. لوحة التشغيل وتأثير انشقاق أفق الحدث على خلفية الماتريكس فقط
    ================================ */
 .exploit-controls {
   position: relative;
@@ -324,84 +324,124 @@ a {
   color: #7dff9e;
 }
 
-/* حلقة دوامة خاصة بخلفية الماتريكس فقط */
-.matrix-vortex {
+/* شق أفق الحدث المتقاطع فوق خلفية الماتريكس فقط */
+.rift-crosshair {
   position: fixed;
-  left: 50%;
-  top: 50%;
-  width: 24px;
-  height: 24px;
-  margin-left: -12px;
-  margin-top: -12px;
-  border-radius: 50%;
-  border: 2px solid #00ff41;
-  box-shadow:
-    0 0 24px rgba(0, 255, 65, 0.85),
-    inset 0 0 18px rgba(0, 255, 65, 0.65);
-  background: radial-gradient(circle, #000000 35%, rgba(0, 255, 65, 0.16) 70%, transparent 100%);
-  opacity: 0;
+  inset: 0;
   pointer-events: none;
   z-index: 1;
-  transform: scale(0.2);
+  opacity: 0;
+}
+
+.rift-crosshair::before,
+.rift-crosshair::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #7dff9e;
+  box-shadow: 0 0 20px #00ff41, 0 0 42px rgba(0, 255, 65, 0.85);
+  transform: translate(-50%, -50%) scale(0);
   will-change: transform, opacity;
 }
 
-.matrix-vortex.is-active {
-  animation: matrixVortexPulse 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+/* الخط الأفقي */
+.rift-crosshair::before {
+  width: 100vw;
+  height: 3px;
 }
 
-@keyframes matrixVortexPulse {
+/* الخط العمودي */
+.rift-crosshair::after {
+  width: 3px;
+  height: 100vh;
+}
+
+.rift-crosshair.is-active {
+  opacity: 1;
+}
+
+.rift-crosshair.is-active::before {
+  animation: riftBeamH 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.rift-crosshair.is-active::after {
+  animation: riftBeamV 0.85s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+@keyframes riftBeamH {
   0% {
     opacity: 0;
-    transform: scale(0.2) rotate(0deg);
+    transform: translate(-50%, -50%) scaleX(0.02) scaleY(1);
   }
-  25% {
-    opacity: 0.95;
-    transform: scale(20) rotate(120deg);
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1) scaleY(3.2);
   }
-  70% {
-    opacity: 0.85;
-    transform: scale(4.5) rotate(300deg);
+  75% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scaleX(1.08) scaleY(0.7);
   }
   100% {
     opacity: 0;
-    transform: scale(0.05) rotate(420deg);
+    transform: translate(-50%, -50%) scaleX(0) scaleY(0);
   }
 }
 
-/* سحب وانهيار خلفية الماتريكس نحو المركز فقط */
-.matrix-bg.is-imploding {
-  transform-origin: 50% 50%;
-  animation: matrixVacuumCollapse 0.85s cubic-bezier(0.7, 0, 0.84, 0) forwards;
-}
-
-@keyframes matrixVacuumCollapse {
+@keyframes riftBeamV {
   0% {
-    transform: scale3d(1, 1, 1) rotate(0deg);
-    filter: brightness(1) hue-rotate(0deg);
-    opacity: 1;
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(1) scaleY(0.02);
   }
-  45% {
-    transform: scale3d(0.58, 0.58, 1) rotate(-4deg);
-    filter: brightness(1.35) hue-rotate(18deg);
-    opacity: 0.88;
+  40% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scaleX(2.6) scaleY(1);
   }
   80% {
-    transform: scale3d(0.08, 0.08, 1) rotate(6deg);
-    filter: brightness(0.65);
-    opacity: 0.4;
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scaleX(0.5) scaleY(0.4);
   }
   100% {
-    transform: scale3d(0.001, 0.001, 1) rotate(0deg);
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(0) scaleY(0);
+  }
+}
+
+/* تمدد وانكسار وانبلاد خلفية الماتريكس نحو المركز */
+.matrix-bg.is-warping {
+  transform-origin: 50% 50%;
+  animation: matrixRiftWarp 0.85s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+@keyframes matrixRiftWarp {
+  0% {
+    transform: scale3d(1, 1, 1);
+    filter: brightness(1) contrast(1);
+    opacity: 1;
+  }
+  28% {
+    transform: scale3d(1.18, 0.72, 1) skewX(-8deg);
+    filter: brightness(1.65) contrast(1.45);
+    opacity: 0.95;
+  }
+  65% {
+    transform: scale3d(0.35, 1.35, 1) skewX(12deg);
+    filter: brightness(1.9) contrast(1.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale3d(0.001, 0.001, 1) skewX(0deg);
     filter: brightness(0);
     opacity: 0;
   }
 }
 
-/* تفريغ حركة وتأثيرات الماتريكس بالكامل بعد انتهاء السحب */
+/* إيقاف وتفريغ كامل للمصفوفة والانشقاق بعد انتهاء التأثير */
 .matrix-purged .matrix-bg,
 .matrix-purged .matrix-bg .matrix-stream,
-.matrix-purged .matrix-vortex {
+.matrix-purged .rift-crosshair,
+.matrix-purged .rift-crosshair::before,
+.matrix-purged .rift-crosshair::after {
   animation: none !important;
   transition: none !important;
   filter: none !important;
