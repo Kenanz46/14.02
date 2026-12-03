@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+  <div class="vortex-ring" id="vortexRing" aria-hidden="true"></div>
+
   <div class="cinema-stage" id="cinemaStage">
     <!-- خلفية المصفوفة المركزية من CSS -->
     <div class="matrix-bg" id="matrixBg" aria-hidden="true">
@@ -70,13 +72,14 @@
       const timerCheckbox = document.getElementById("delay4sToggle");
       const countdownEl = document.getElementById("countdownReadout");
       const cinemaStage = document.getElementById("cinemaStage");
+      const vortexRing = document.getElementById("vortexRing");
       const matrixBg = document.getElementById("matrixBg");
       const msgs = document.getElementById("msgs");
 
       const STORAGE_KEY = "bunny_godmode_4s_timer";
       const AUTO_START_SECONDS = 4;     // مؤقت 4 ثواني ليكبس زر البدء تلقائياً
-      const SHUTTER_DURATION_MS = 650;  // مدة الإغلاق السينمائي
-      const COOLDOWN_DELAY_MS = 1000;   // ثانية هدوء كاملة بعد السواد قبل تشغيل الهاك
+      const PURGE_DURATION_MS = 900;    // مدة الامتصاص والتفريغ الكامل للتأثيرات
+      const COOLDOWN_DELAY_MS = 1000;   // ثانية هدوء كاملة بعد التفريغ قبل بدء الهاك
 
       let exploitStarted = false;
       let autoTimerInterval = null;
@@ -125,7 +128,7 @@
         msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
       }
 
-      // التنفيذ الفعلي للهاك — يُستدعى فقط بعد انتهاء المشهد السينمائي + إطفاء المصفوفة + ثانية الهدوء
+      // يُنفّذ فقط بعد انتهاء عملية إطفاء التأثيرات + ثانية الهدوء الكاملة
       function executePayloadLogic() {
         msgs.innerHTML = "Loading GoldHEN v2.4b18.14... Please Wait";
 
@@ -230,7 +233,7 @@
         }, 1000);
       }
 
-      // زر البدء: ينفّذ الشتر السينمائي، يطفي المصفوفة، ينتظر ثانية كاملة، ثم يشغّل الهاك
+      // زر البدء: يمتص المشهد للداخل، يفرّغ كل الحركات والفلاتر، ينتظر ثانية كاملة، ثم يشغّل الهاك
       runBtn.addEventListener("click", function () {
         if (exploitStarted) return;
         exploitStarted = true;
@@ -239,28 +242,33 @@
         runBtn.disabled = true;
         timerCheckbox.disabled = true;
         countdownEl.textContent = "";
-        msgs.innerHTML = "Shutter Lock...";
+        msgs.innerHTML = "Purging Effects...";
 
-        // إعادة تشغيل الأنيميشن نظيفة من الصفر
-        cinemaStage.classList.remove("is-closing");
+        // 1. تشغيل حلقة الامتصاص وانهيار المشهد للداخل
+        if (vortexRing) {
+          vortexRing.classList.remove("is-active");
+          void vortexRing.offsetWidth;
+          vortexRing.classList.add("is-active");
+        }
+
+        cinemaStage.classList.remove("is-imploding");
         void cinemaStage.offsetWidth;
-        cinemaStage.classList.add("is-closing");
+        cinemaStage.classList.add("is-imploding");
 
-        // بعد انتهاء 650ms من الإغلاق السينمائي: إيقاف المصفوفة بالكامل والبقاء على سواد تام
+        // 2. بعد انتهاء عملية الامتصاص (900ms): قتل كل الحركات والفلاتر والظلال وإخفاء المصفوفة
         setTimeout(function () {
+          document.body.classList.add("effects-purged");
           if (matrixBg) {
             matrixBg.style.animation = "none";
             matrixBg.style.display = "none";
-            matrixBg.classList.add("is-halted");
           }
-          cinemaStage.classList.add("is-hidden");
-          msgs.innerHTML = "Standby // Stabilizing...";
+          msgs.innerHTML = "Effects Purged // Stabilizing...";
 
-          // انتظار 1000ms (ثانية كاملة) من السكون قبل استدعاء الهاك الفعلي
+          // 3. انتظار 1000ms (ثانية كاملة) من السكون التام قبل استدعاء كود الهاك
           setTimeout(function () {
             executePayloadLogic();
           }, COOLDOWN_DELAY_MS);
-        }, SHUTTER_DURATION_MS);
+        }, PURGE_DURATION_MS);
       });
 
       timerCheckbox.addEventListener("change", function () {
