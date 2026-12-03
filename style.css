@@ -452,106 +452,184 @@ a {
 }
 
 /* ================================
-6. مشهد الحبة الحمراء، التلاشي المصفوفي، وظهور زر الفيرموير
+6. مشهد الحبة الحمراء، تطاير الرموز الخضرا، وظهور زر الفيرموير البطيء
    ================================ */
+.red-pill-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  min-height: 62px;
+  vertical-align: middle;
+}
+
 .red-pill-btn {
   position: relative;
-  overflow: hidden;
+  z-index: 2;
+  overflow: visible;
   background: linear-gradient(135deg, #6b0000 0%, #c8001e 55%, #7a0000 100%);
   color: #ffffff;
   border: 1px solid rgba(255, 65, 85, 0.75);
   box-shadow: 0 0 18px rgba(220, 20, 60, 0.35);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s ease,
-              background 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              background 0.35s ease;
 }
 
 .red-pill-btn:hover,
 .red-pill-btn:focus-visible {
   background: linear-gradient(135deg, #8a0000 0%, #ff1a35 60%, #990000 100%);
-  box-shadow: 0 0 26px rgba(255, 35, 65, 0.65);
+  box-shadow: 0 0 28px rgba(255, 35, 65, 0.68);
   transform: scale(1.04);
 }
 
-.red-pill-hint {
-  margin-top: 10px;
-  font-family: monospace;
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: #ff4d62;
-  min-height: 20px;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+/* طبقة الرموز الخضرا المتناثرة حول الزر */
+.matrix-scatter-layer {
+  position: absolute;
+  inset: -40px -70px;
   pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  overflow: visible;
 }
 
-.red-pill-hint.is-visible {
+.matrix-scatter-layer.is-bursting {
   opacity: 1;
-  transform: translateY(0);
 }
 
-/* تجزئة وتلاشي الزر على شكل مصفوفة */
+.scatter-glyph {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: monospace;
+  font-weight: 800;
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.9), 0 0 18px rgba(0, 230, 57, 0.55);
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.7);
+  will-change: transform, opacity;
+}
+
+/* تفكك الزر الأحمر نفسه وتلاشي كتلته */
 .red-pill-btn.is-matrix-dissolving {
   pointer-events: none;
-  animation: redPillMatrixDissolve 0.65s cubic-bezier(0.55, 0.05, 0.68, 0.53) forwards;
+  animation: redPillShatterCore 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.red-pill-btn.is-matrix-dissolving::before {
-  content: "01011010110010111010011010110010111010";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #7dff9e;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(0, 255, 65, 0.22) 0px,
-    rgba(0, 255, 65, 0.22) 6px,
-    rgba(0, 0, 0, 0.85) 6px,
-    rgba(0, 0, 0, 0.85) 12px
-  );
-  animation: matrixGlyphFlicker 0.65s steps(6, end) forwards;
-}
-
-@keyframes matrixGlyphFlicker {
-  0% { opacity: 0.2; }
-  40% { opacity: 0.95; }
-  100% { opacity: 0; }
-}
-
-@keyframes redPillMatrixDissolve {
+@keyframes redPillShatterCore {
   0% {
     opacity: 1;
-    transform: scale3d(1, 1, 1);
-    filter: contrast(1) brightness(1);
-    clip-path: inset(0% 0% 0% 0%);
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1) contrast(1);
   }
-  35% {
-    opacity: 0.85;
-    transform: scale3d(1.05, 0.92, 1) skewX(-6deg);
-    filter: contrast(1.5) brightness(1.35) hue-rotate(85deg);
-    clip-path: inset(8% 4% 12% 2%);
+  18% {
+    opacity: 0.95;
+    transform: translate3d(-4px, -2px, 0) scale(1.05) skewX(-6deg);
+    filter: brightness(1.4) contrast(1.3);
   }
-  70% {
-    opacity: 0.4;
-    transform: scale3d(0.94, 0.75, 1) skewX(8deg);
-    filter: contrast(1.8) brightness(0.8) hue-rotate(120deg);
-    clip-path: inset(25% 18% 30% 15%);
+  38% {
+    opacity: 0.72;
+    transform: translate3d(4px, 2px, 0) scale(0.98) skewX(8deg);
+    filter: brightness(1.6) contrast(1.5) hue-rotate(85deg);
+  }
+  68% {
+    opacity: 0.28;
+    transform: translate3d(0, 6px, 0) scale(0.84) skewX(-4deg);
+    filter: brightness(1.2) contrast(1.7) hue-rotate(115deg);
   }
   100% {
     opacity: 0;
-    transform: scale3d(0.7, 0.2, 1);
-    filter: contrast(2) brightness(0);
-    clip-path: inset(48% 45% 48% 45%);
+    transform: translate3d(0, 14px, 0) scale(0.55);
+    filter: brightness(0);
   }
 }
 
-/* ظهور زر الفيرموير بطريقة pop up zooming out */
+/* حركات تناثر رموز المصفوفة الخضرا في اتجاهات متعددة */
+.matrix-scatter-layer.is-bursting .g1 {
+  font-size: 16px;
+  animation: scatterGlyph1 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.matrix-scatter-layer.is-bursting .g2 {
+  font-size: 14px;
+  animation: scatterGlyph2 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+.matrix-scatter-layer.is-bursting .g3 {
+  font-size: 17px;
+  animation: scatterGlyph3 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+.matrix-scatter-layer.is-bursting .g4 {
+  font-size: 13px;
+  animation: scatterGlyph4 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.03s forwards;
+}
+.matrix-scatter-layer.is-bursting .g5 {
+  font-size: 15px;
+  animation: scatterGlyph5 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+}
+.matrix-scatter-layer.is-bursting .g6 {
+  font-size: 14px;
+  animation: scatterGlyph6 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+}
+.matrix-scatter-layer.is-bursting .g7 {
+  font-size: 16px;
+  animation: scatterGlyph7 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+}
+.matrix-scatter-layer.is-bursting .g8 {
+  font-size: 13px;
+  animation: scatterGlyph8 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.09s forwards;
+}
+
+@keyframes scatterGlyph1 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  20%  { opacity: 1; color: #b8ffca; transform: translate3d(-95px, -38px, 0) scale(1.1); }
+  100% { opacity: 0; color: #009e28; transform: translate3d(-155px, -68px, 0) scale(0.75); }
+}
+
+@keyframes scatterGlyph2 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  20%  { opacity: 1; color: #7dff9e; transform: translate3d(88px, -34px, 0) scale(1.08); }
+  100% { opacity: 0; color: #009e28; transform: translate3d(148px, -62px, 0) scale(0.7); }
+}
+
+@keyframes scatterGlyph3 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  22%  { opacity: 1; color: #b8ffca; transform: translate3d(-72px, 34px, 0) scale(1.12); }
+  100% { opacity: 0; color: #008f24; transform: translate3d(-122px, 78px, 0) scale(0.72); }
+}
+
+@keyframes scatterGlyph4 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  22%  { opacity: 1; color: #7dff9e; transform: translate3d(76px, 36px, 0) scale(1.05); }
+  100% { opacity: 0; color: #008f24; transform: translate3d(128px, 82px, 0) scale(0.7); }
+}
+
+@keyframes scatterGlyph5 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  25%  { opacity: 1; color: #b8ffca; transform: translate3d(-24px, -48px, 0) scale(1.15); }
+  100% { opacity: 0; color: #009e28; transform: translate3d(-46px, -96px, 0) scale(0.75); }
+}
+
+@keyframes scatterGlyph6 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  25%  { opacity: 1; color: #7dff9e; transform: translate3d(32px, -44px, 0) scale(1.08); }
+  100% { opacity: 0; color: #009e28; transform: translate3d(58px, -90px, 0) scale(0.72); }
+}
+
+@keyframes scatterGlyph7 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  25%  { opacity: 1; color: #7dff9e; transform: translate3d(-18px, 42px, 0) scale(1.06); }
+  100% { opacity: 0; color: #007d1f; transform: translate3d(-34px, 92px, 0) scale(0.68); }
+}
+
+@keyframes scatterGlyph8 {
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.6); }
+  25%  { opacity: 1; color: #b8ffca; transform: translate3d(24px, 40px, 0) scale(1.1); }
+  100% { opacity: 0; color: #007d1f; transform: translate3d(42px, 88px, 0) scale(0.7); }
+}
+
+/* ظهور زر الفيرموير ببطء ووزن ثقيل (pop up zooming out هادئ) */
 .firmware-reveal-btn {
   display: none;
   opacity: 0;
@@ -559,17 +637,16 @@ a {
 
 .firmware-reveal-btn.is-pop-zoom-out {
   display: inline-block;
-  animation: popUpZoomOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slowPopUpZoomOut 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes popUpZoomOut {
+@keyframes slowPopUpZoomOut {
   0% {
     opacity: 0;
-    transform: scale3d(1.42, 1.42, 1);
+    transform: scale3d(1.52, 1.52, 1);
   }
-  55% {
-    opacity: 1;
-    transform: scale3d(0.95, 0.95, 1);
+  30% {
+    opacity: 0.45;
   }
   100% {
     opacity: 1;
@@ -579,7 +656,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .red-pill-btn.is-matrix-dissolving,
-  .red-pill-btn.is-matrix-dissolving::before,
+  .matrix-scatter-layer.is-bursting .scatter-glyph,
   .firmware-reveal-btn.is-pop-zoom-out {
     animation: none !important;
   }
