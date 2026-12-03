@@ -7,79 +7,75 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <div class="vortex-ring" id="vortexRing" aria-hidden="true"></div>
-
-  <div class="cinema-stage" id="cinemaStage">
-    <!-- خلفية المصفوفة المركزية من CSS -->
-    <div class="matrix-bg" id="matrixBg" aria-hidden="true">
-      <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
-      <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
-      <span class="matrix-stream s3">ナニハヒフヘホマミムメモラリルレロワンアイウエオカキクケコサシスセソタチツテトヤユヨワンナニハヒフヘホ</span>
-      <span class="matrix-stream s4">サシスセソハヒフヘホヤユヨワンタチツテトナニハヒフヘホマミムメモラリルレロアイウエオカキクケコサシスセソ</span>
-      <span class="matrix-stream s5">ヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオ</span>
-      <span class="matrix-stream s6">ハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモ</span>
-      <span class="matrix-stream s7">タチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフ</span>
-      <span class="matrix-stream s8">マミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロ</span>
-      <span class="matrix-stream s9">アイウエオヤユヨワンサシスセソナニハヒフヘホマミムメモカキクケコタチツテトハヒフヘホラリルレロアイウエオ</span>
-      <span class="matrix-stream s10">ラリルレロタチツテトハヒフヘホヤユヨワンアイウエオカキクケコサシスセソナニハヒフヘホマミムメモラリルレロ</span>
-      <span class="matrix-stream s11">ワンサシスセソナニハヒフヘホマミムメモラリルレロアイウエオカキクケコタチツテトハヒフヘホヤユヨワンサシス</span>
-      <span class="matrix-stream s12">カキクケコマミムメモヤユヨワンアイウエオサシスセソタチツテトナニハヒフヘホラリルレロカキクケコマミムメモ</span>
-      <span class="matrix-stream s13">ナニハヒフヘホサシスセソタチツテトハヒフヘホマミムメモヤユヨワンラリルレロアイウエオカキクケコナニハヒフ</span>
-      <span class="matrix-stream s14">ハヒフヘホヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロハヒフヘホ</span>
-    </div>
-
-    <!-- الشعار الدائري الثابت في زاوية الشاشة + إيسترايغ سينمائي -->
-    <div class="rabbit-trigger" tabindex="0">
-      <img class="corner-badge" src="../img.jpg" alt="" aria-hidden="true" />
-      <span class="rabbit-whisper">Follow the white rabbit.</span>
-    </div>
-
-    <h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by The Bunny (^w^)</h1>
-    <hr />
-
-    <div class="exploit-controls">
-      <h1 id="msgs" style="font-size: 26px; margin-top: 24px; margin-bottom: 24px;">
-        Ready — Press Start to Trigger Exploit
-      </h1>
-
-      <button class="launch-btn" id="runExploitBtn" type="button">Start Exploit</button>
-      <br />
-
-      <label class="timer-toggle-wrap" for="delay4sToggle">
-        <input type="checkbox" id="delay4sToggle" />
-        <span>4s Auto-Start Timer (Default: OFF)</span>
-      </label>
-
-      <div class="countdown-readout" id="countdownReadout"></div>
-    </div>
-
-    <h1 style="margin-top: 40px;">
-      Special Thanks to:
-      <a href="javascript:void(0)" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
-        @_The Bunny "KENANz"
-      </a>
-      E-store
-      <a href="javascript:void(0)" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
-        @Kameleonre_
-      </a>
-      SiSTR0 Abc
-    </h1>
+  <!-- خلفية المصفوفة المركزية من CSS + دوامتها الخاصة -->
+  <div class="matrix-vortex" id="matrixVortex" aria-hidden="true"></div>
+  <div class="matrix-bg" id="matrixBg" aria-hidden="true">
+    <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
+    <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
+    <span class="matrix-stream s3">ナニハヒフヘホマミムメモラリルレロワンアイウエオカキクケコサシスセソタチツテトヤユヨワンナニハヒフヘホ</span>
+    <span class="matrix-stream s4">サシスセソハヒフヘホヤユヨワンタチツテトナニハヒフヘホマミムメモラリルレロアイウエオカキクケコサシスセソ</span>
+    <span class="matrix-stream s5">ヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオ</span>
+    <span class="matrix-stream s6">ハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモ</span>
+    <span class="matrix-stream s7">タチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフ</span>
+    <span class="matrix-stream s8">マミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロ</span>
+    <span class="matrix-stream s9">アイウエオヤユヨワンサシスセソナニハヒフヘホマミムメモカキクケコタチツテトハヒフヘホラリルレロアイウエオ</span>
+    <span class="matrix-stream s10">ラリルレロタチツテトハヒフヘホヤユヨワンアイウエオカキクケコサシスセソナニハヒフヘホマミムメモラリルレロ</span>
+    <span class="matrix-stream s11">ワンサシスセソナニハヒフヘホマミムメモラリルレロアイウエオカキクケコタチツテトハヒフヘホヤユヨワンサシス</span>
+    <span class="matrix-stream s12">カキクケコマミムメモヤユヨワンアイウエオサシスセソタチツテトナニハヒフヘホラリルレロカキクケコマミムメモ</span>
+    <span class="matrix-stream s13">ナニハヒフヘホサシスセソタチツテトハヒフヘホマミムメモヤユヨワンラリルレロアイウエオカキクケコナニハヒフ</span>
+    <span class="matrix-stream s14">ハヒフヘホヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロハヒフヘホ</span>
   </div>
+
+  <!-- الشعار الدائري الثابت في زاوية الشاشة + إيسترايغ سينمائي -->
+  <div class="rabbit-trigger" tabindex="0">
+    <img class="corner-badge" src="../img.jpg" alt="" aria-hidden="true" />
+    <span class="rabbit-whisper">Follow the white rabbit.</span>
+  </div>
+
+  <h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by The Bunny (^w^)</h1>
+  <hr />
+
+  <div class="exploit-controls">
+    <h1 id="msgs" style="font-size: 26px; margin-top: 24px; margin-bottom: 24px;">
+      Ready — Press Start to Trigger Exploit
+    </h1>
+
+    <button class="launch-btn" id="runExploitBtn" type="button">Start Exploit</button>
+    <br />
+
+    <label class="timer-toggle-wrap" for="delay4sToggle">
+      <input type="checkbox" id="delay4sToggle" />
+      <span>4s Auto-Start Timer (Default: OFF)</span>
+    </label>
+
+    <div class="countdown-readout" id="countdownReadout"></div>
+  </div>
+
+  <h1 style="margin-top: 40px;">
+    Special Thanks to:
+    <a href="javascript:void(0)" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
+      @_The Bunny "KENANz"
+    </a>
+    E-store
+    <a href="javascript:void(0)" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
+      @Kameleonre_
+    </a>
+    SiSTR0 Abc
+  </h1>
 
   <script>
     (function () {
       const runBtn = document.getElementById("runExploitBtn");
       const timerCheckbox = document.getElementById("delay4sToggle");
       const countdownEl = document.getElementById("countdownReadout");
-      const cinemaStage = document.getElementById("cinemaStage");
-      const vortexRing = document.getElementById("vortexRing");
       const matrixBg = document.getElementById("matrixBg");
+      const matrixVortex = document.getElementById("matrixVortex");
       const msgs = document.getElementById("msgs");
 
       const STORAGE_KEY = "bunny_godmode_4s_timer";
       const AUTO_START_SECONDS = 4;     // مؤقت 4 ثواني ليكبس زر البدء تلقائياً
-      const PURGE_DURATION_MS = 900;    // مدة الامتصاص والتفريغ الكامل للتأثيرات
-      const COOLDOWN_DELAY_MS = 1000;   // ثانية هدوء كاملة بعد التفريغ قبل بدء الهاك
+      const PURGE_DURATION_MS = 900;    // مدة الامتصاص والتفريغ على خلفية الماتريكس فقط
+      const COOLDOWN_DELAY_MS = 1000;   // ثانية هدوء كاملة بعد إطفاء الماتريكس قبل بدء الهاك
 
       let exploitStarted = false;
       let autoTimerInterval = null;
@@ -128,7 +124,6 @@
         msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
       }
 
-      // يُنفّذ فقط بعد انتهاء عملية إطفاء التأثيرات + ثانية الهدوء الكاملة
       function executePayloadLogic() {
         msgs.innerHTML = "Loading GoldHEN v2.4b18.14... Please Wait";
 
@@ -233,7 +228,6 @@
         }, 1000);
       }
 
-      // زر البدء: يمتص المشهد للداخل، يفرّغ كل الحركات والفلاتر، ينتظر ثانية كاملة، ثم يشغّل الهاك
       runBtn.addEventListener("click", function () {
         if (exploitStarted) return;
         exploitStarted = true;
@@ -242,29 +236,27 @@
         runBtn.disabled = true;
         timerCheckbox.disabled = true;
         countdownEl.textContent = "";
-        msgs.innerHTML = "Purging Effects...";
+        msgs.innerHTML = "Purging Matrix...";
 
-        // 1. تشغيل حلقة الامتصاص وانهيار المشهد للداخل
-        if (vortexRing) {
-          vortexRing.classList.remove("is-active");
-          void vortexRing.offsetWidth;
-          vortexRing.classList.add("is-active");
+        // 1. تشغيل الامتصاص والدوامة على خلفية الماتريكس فقط
+        if (matrixVortex) {
+          matrixVortex.classList.remove("is-active");
+          void matrixVortex.offsetWidth;
+          matrixVortex.classList.add("is-active");
         }
 
-        cinemaStage.classList.remove("is-imploding");
-        void cinemaStage.offsetWidth;
-        cinemaStage.classList.add("is-imploding");
+        if (matrixBg) {
+          matrixBg.classList.remove("is-imploding");
+          void matrixBg.offsetWidth;
+          matrixBg.classList.add("is-imploding");
+        }
 
-        // 2. بعد انتهاء عملية الامتصاص (900ms): قتل كل الحركات والفلاتر والظلال وإخفاء المصفوفة
+        // 2. بعد انتهاء الامتصاص (900ms): إيقاف وإخفاء الماتريكس بالكامل
         setTimeout(function () {
-          document.body.classList.add("effects-purged");
-          if (matrixBg) {
-            matrixBg.style.animation = "none";
-            matrixBg.style.display = "none";
-          }
-          msgs.innerHTML = "Effects Purged // Stabilizing...";
+          document.body.classList.add("matrix-purged");
+          msgs.innerHTML = "Matrix Purged // Stabilizing...";
 
-          // 3. انتظار 1000ms (ثانية كاملة) من السكون التام قبل استدعاء كود الهاك
+          // 3. ثانية هدوء كاملة ثم تشغيل الهاك فعلياً
           setTimeout(function () {
             executePayloadLogic();
           }, COOLDOWN_DELAY_MS);
