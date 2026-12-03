@@ -450,3 +450,141 @@ a {
   display: none !important;
   visibility: hidden !important;
 }
+
+/* ================================
+6. مشهد الحبة الحمراء، التلاشي المصفوفي، وظهور زر الفيرموير
+   ================================ */
+.red-pill-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6b0000 0%, #c8001e 55%, #7a0000 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 65, 85, 0.75);
+  box-shadow: 0 0 18px rgba(220, 20, 60, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+}
+
+.red-pill-btn:hover,
+.red-pill-btn:focus-visible {
+  background: linear-gradient(135deg, #8a0000 0%, #ff1a35 60%, #990000 100%);
+  box-shadow: 0 0 26px rgba(255, 35, 65, 0.65);
+  transform: scale(1.04);
+}
+
+.red-pill-hint {
+  margin-top: 10px;
+  font-family: monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #ff4d62;
+  min-height: 20px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.red-pill-hint.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* تجزئة وتلاشي الزر على شكل مصفوفة */
+.red-pill-btn.is-matrix-dissolving {
+  pointer-events: none;
+  animation: redPillMatrixDissolve 0.65s cubic-bezier(0.55, 0.05, 0.68, 0.53) forwards;
+}
+
+.red-pill-btn.is-matrix-dissolving::before {
+  content: "01011010110010111010011010110010111010";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #7dff9e;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 255, 65, 0.22) 0px,
+    rgba(0, 255, 65, 0.22) 6px,
+    rgba(0, 0, 0, 0.85) 6px,
+    rgba(0, 0, 0, 0.85) 12px
+  );
+  animation: matrixGlyphFlicker 0.65s steps(6, end) forwards;
+}
+
+@keyframes matrixGlyphFlicker {
+  0% { opacity: 0.2; }
+  40% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes redPillMatrixDissolve {
+  0% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+    filter: contrast(1) brightness(1);
+    clip-path: inset(0% 0% 0% 0%);
+  }
+  35% {
+    opacity: 0.85;
+    transform: scale3d(1.05, 0.92, 1) skewX(-6deg);
+    filter: contrast(1.5) brightness(1.35) hue-rotate(85deg);
+    clip-path: inset(8% 4% 12% 2%);
+  }
+  70% {
+    opacity: 0.4;
+    transform: scale3d(0.94, 0.75, 1) skewX(8deg);
+    filter: contrast(1.8) brightness(0.8) hue-rotate(120deg);
+    clip-path: inset(25% 18% 30% 15%);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(0.7, 0.2, 1);
+    filter: contrast(2) brightness(0);
+    clip-path: inset(48% 45% 48% 45%);
+  }
+}
+
+/* ظهور زر الفيرموير بطريقة pop up zooming out */
+.firmware-reveal-btn {
+  display: none;
+  opacity: 0;
+}
+
+.firmware-reveal-btn.is-pop-zoom-out {
+  display: inline-block;
+  animation: popUpZoomOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popUpZoomOut {
+  0% {
+    opacity: 0;
+    transform: scale3d(1.42, 1.42, 1);
+  }
+  55% {
+    opacity: 1;
+    transform: scale3d(0.95, 0.95, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .red-pill-btn.is-matrix-dissolving,
+  .red-pill-btn.is-matrix-dissolving::before,
+  .firmware-reveal-btn.is-pop-zoom-out {
+    animation: none !important;
+  }
+  .firmware-reveal-btn.is-pop-zoom-out {
+    display: inline-block;
+    opacity: 1;
+  }
+}
