@@ -1,23 +1,105 @@
 <!DOCTYPE html>
-<html manifest="700.manifest">
+<html lang="en" manifest="700.manifest">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by The Bunny (^w^)</title>
-<link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by The Bunny (^w^)</title>
+  <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-<script>
-history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
-window.applicationCache.addEventListener("progress",DLProgress,false);
-window.applicationCache.oncached=function(e){DisplayCacheProgress();};
-window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
-</script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by The Bunny (^w^)</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://facebook.com/kenanz.belal" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_The Bunny "KENANz"</a>E-store<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
+  <!-- خلفية المصفوفة المركزية من CSS + شق أفق الحدث الخاص بها -->
+  <div class="rift-crosshair" id="riftCrosshair" aria-hidden="true"></div>
+  <div class="matrix-bg" id="matrixBg" aria-hidden="true">
+    <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
+    <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
+    <span class="matrix-stream s3">ナニハヒフヘホマミムメモラリルレロワンアイウエオカキクケコサシスセソタチツテトヤユヨワンナニハヒフヘホ</span>
+    <span class="matrix-stream s4">サシスセソハヒフヘホヤユヨワンタチツテトナニハヒフヘホマミムメモラリルレロアイウエオカキクケコサシスセソ</span>
+    <span class="matrix-stream s5">ヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオ</span>
+    <span class="matrix-stream s6">ハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモ</span>
+    <span class="matrix-stream s7">タチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフ</span>
+    <span class="matrix-stream s8">マミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロ</span>
+    <span class="matrix-stream s9">アイウエオヤユヨワンサシスセソナニハヒフヘホマミムメモカキクケコタチツテトハヒフヘホラリルレロアイウエオ</span>
+    <span class="matrix-stream s10">ラリルレロタチツテトハヒフヘホヤユヨワンアイウエオカキクケコサシスセソナニハヒフヘホマミムメモラリルレロ</span>
+    <span class="matrix-stream s11">ワンサシスセソナニハヒフヘホマミムメモラリルレロアイウエオカキクケコタチツテトハヒフヘホヤユヨワンサシス</span>
+    <span class="matrix-stream s12">カキクケコマミムメモヤユヨワンアイウエオサシスセソタチツテトナニハヒフヘホラリルレロカキクケコマミムメモ</span>
+    <span class="matrix-stream s13">ナニハヒフヘホサシスセソタチツテトハヒフヘホマミムメモヤユヨワンラリルレロアイウエオカキクケコナニハヒフ</span>
+    <span class="matrix-stream s14">ハヒフヘホヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロハヒフヘホ</span>
+  </div>
+
+  <!-- الشعار الدائري الثابت في زاوية الشاشة + إيسترايغ سينمائي -->
+  <div class="rabbit-trigger" tabindex="0">
+    <img class="corner-badge" src="../img.jpg" alt="" aria-hidden="true" />
+    <span class="rabbit-whisper">Follow the white rabbit.</span>
+  </div>
+
+  <h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by The Bunny (^w^)</h1>
+  <hr />
+
+  <div class="exploit-controls">
+    <h1 id="msgs" style="font-size: 26px; margin-top: 24px; margin-bottom: 24px;">
+      Starting Cache Installation...
+    </h1>
+  </div>
+
+  <h1 style="margin-top: 40px;">
+    Special Thanks to:
+    <a href="https://facebook.com/kenanz.belal" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
+      @_The Bunny
+    </a>
+    E-store
+    <a href="https://x.com/Kameleonre_" style="color: #f31414; margin-left: 10px; margin-right: 10px;">
+      @Kameleonre_
+    </a>
+    SiSTR0 Abc
+  </h1>
+
+  <script>
+    (function () {
+      var msgsEl = document.getElementById("msgs");
+
+      try {
+        if (window.history && typeof window.history.replaceState === "function") {
+          history.replaceState(null, null, "index.html");
+        }
+      } catch (e) {}
+
+      function setMsg(htmlText) {
+        if (msgsEl) {
+          msgsEl.innerHTML = htmlText;
+        }
+      }
+
+      function DLProgress(e) {
+        if (!e || !e.total) {
+          setMsg("Installing Offline Cache...");
+          return;
+        }
+        var percent = Math.round((e.loaded / e.total) * 100);
+        setMsg("Installing Offline Cache: " + percent + "%");
+      }
+
+      function DisplayCacheProgress() {
+        setMsg("Cache Installed Successfully ✔");
+        setTimeout(function () {
+          setMsg("Now Close And Re-Open Your Browser ...");
+        }, 1500);
+      }
+
+      if (window.applicationCache) {
+        window.applicationCache.addEventListener("progress", DLProgress, false);
+        window.applicationCache.oncached = function () {
+          DisplayCacheProgress();
+        };
+        window.applicationCache.onupdateready = function () {
+          DisplayCacheProgress();
+        };
+        window.applicationCache.onerror = function () {
+          setMsg("Error Installing Cache! - Clear and Re-Open Your Browser ...");
+        };
+      } else {
+        setMsg("Offline Application Cache is not supported in this browser.");
+      }
+    })();
+  </script>
 </body>
 </html>
